@@ -164,7 +164,10 @@ const webProfileScope = { get: (name: string) => webProfileServices[name] }
 /** The `web` profile's browser roster, composed with its profile name and no business Host services. */
 export const webApp: ClientRoster = bundleRoster(WEB_PROFILE_BUNDLES, undefined, webProfileScope)
 
-/** 为覆盖 DeepSeek 账号功能的测试启用对应的 Web 组合。 */
+/**
+ * 供测试验证可选的 DeepSeek 账号界面。
+ * @returns 已启用 DeepSeek 账号功能的 Web 客户端组合。
+ */
 export function webAppWithDeepSeekAccount(): ClientRoster {
   return bundleRoster(WEB_PROFILE_BUNDLES, undefined, {
     ...webProfileScope,
