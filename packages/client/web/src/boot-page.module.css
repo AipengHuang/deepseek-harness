@@ -1,11 +1,11 @@
 /* The framework-free boot page cannot depend on theme delivery succeeding. */
 
 .boot {
-  --dsh-boot-label-primary: #0f1115;
-  --dsh-boot-label-secondary: #61666b;
-  --dsh-boot-label-tertiary: #81858c;
+  --dsh-boot-label-primary: #29251f;
+  --dsh-boot-label-secondary: #565048;
+  --dsh-boot-label-tertiary: #6b6257;
   --dsh-boot-border: rgb(0 0 0 / 10%);
-  --dsh-boot-brand: #0f1115;
+  --dsh-boot-brand: #684b34;
 
   height: 100%;
   display: grid;

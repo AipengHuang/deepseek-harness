@@ -43,6 +43,11 @@ Function un.BeginCleanup
     Quit
   ${EndIf}
   ReadEnvStr $UnHome DSH_HOME
+  !if "${APP_ID}" == "com.adax.desktop"
+    ${If} $UnHome == ""
+      StrCpy $UnHome "~/.ada-x"
+    ${EndIf}
+  !endif
   System::Call '$PLUGINSDIR\window-frame.dll::UninstallPrepare(p $UnSession, w "$INSTDIR", w "$UnHome") i.r0 ?c'
   ${If} $0 != 0
     StrCpy $UnMode 4

@@ -115,11 +115,11 @@ export const WELCOME_NOTICE_SETTINGS_NAMESPACE = 'ui-settings-general'
 /** The installed bundle carrying the scaffold's deployment defaults; the plugin manager lists it beside fixture bundles. */
 export const SCAFFOLD_DEFAULTS_BUNDLE = 'dsh-web-scaffold-defaults'
 export const WELCOME_NOTICE_ACK_FIELD = 'welcomeNoticeVersion'
-export const WELCOME_NOTICE_VERSION = '2026-09-28.1'
+export const WELCOME_NOTICE_VERSION = '2026-12-01.1'
 export const WELCOME_NOTICE_COPY = {
   zh: {
     title: '预览版说明',
-    body: 'DeepSeek Harness 目前的 0.2 版本仍处于预览阶段，还有许多地方需要持续改进和打磨，希望听取广大开发者和用户的反馈建议。现在，新的桌面端面向广泛用户，开发者相关的进阶功能可在配置中开启使用。预计 DeepSeek Harness 的产品功能以及插件 API 都会继续快速迭代、持续演化，并逐渐趋于稳定。\n\n我们期待与全球用户和开发者一起，在开源、可复用、可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。',
+    body: 'Ada X 基于 DeepSeek Harness 构建。你可以在浏览器或桌面应用中使用智能体。\n\n当前为预览版，功能和插件 API 可能调整。开发者可以在设置中开启进阶功能。',
     continueLabel: '继续',
   },
 } as const
@@ -723,7 +723,14 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   const formEntries = new Set(['agent-default-model', 'agent-preset-registry', 'llm-deepseek', 'llm-pi-ai',
     'web', 'web-search-deepseek', 'web-deepseek-api', 'agent-loop', 'subagent', 'bash-sandbox', 'pwsh-sandbox',
     'session-log-deepseek', 'ui-theme', 'locale', 'ui-chat', 'ui-conversation', 'ui-settings', 'ui-settings-general', 'permission'])
-  const formDefaults: PatchOptions[] = []
+  // 账号流程的既有快照使用上游配置。
+  const formDefaults: PatchOptions[] = [
+    { id: 'deepseek-account', disabled: false },
+    { id: 'llm-deepseek-account', disabled: false },
+    { id: 'ui-settings-account', disabled: false },
+    { id: 'ui-account-notifications', disabled: false },
+    { id: 'ui-settings-models', config: { credentialOnboarding: true, welcomeNotice: true } },
+  ]
   const processOverlays = overlayPatches.map((patch) => {
     if (patch.id === undefined || !formEntries.has(patch.id) || patch.config === undefined) return patch
     const config: unknown = patch.config

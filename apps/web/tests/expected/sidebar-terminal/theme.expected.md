@@ -1,9 +1,9 @@
 {
   "light": {
-    "surface": "rgb(255, 255, 255)",
-    "viewport": "rgb(255, 255, 255)",
-    "underlay": "rgb(255, 255, 255)",
-    "foreground": "rgb(15, 17, 21)"
+    "surface": "rgb(250, 248, 243)",
+    "viewport": "rgb(250, 248, 243)",
+    "underlay": "rgb(250, 248, 243)",
+    "foreground": "rgb(41, 37, 31)"
   },
   "dark": {
     "surface": "rgb(21, 21, 23)",

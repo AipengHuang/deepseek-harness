@@ -3,9 +3,10 @@
 /* Figma 2121:39336 / 2138:44626, Platform modes. Native material supplies the blur. */
 body {
   color-scheme: light dark;
-  --dsw-alias-label-primary: #0f1115;
-  --dsw-alias-label-secondary: #61666b;
-  --dsw-alias-label-tertiary: #81858c;
+  --dsw-alias-label-primary: #29251f;
+  --dsw-alias-label-secondary: #565048;
+  --dsw-alias-label-tertiary: #6b6257;
+  --ada-x-wordmark: #684b34;
   --dsw-alias-label-primary-inverted: #fff;
   --dsw-alias-brand-primary: var(--dsw-alias-label-primary);
   --dsw-alias-button-primary-hover: #43454a;
@@ -22,9 +23,14 @@ body {
   --dsw-font-family-brand: 'Montserrat', var(--dsw-font-family);
 }
 
+@media (prefers-color-scheme: light) {
+  body { --welcome-tint: color-mix(in srgb, #faf8f3 92%, transparent); }
+}
+
 @media (prefers-color-scheme: dark) {
   body {
     --dsw-alias-label-primary: #f9fafb;
+    --ada-x-wordmark: #f9fafb;
     --dsw-alias-label-secondary: #cfd3d6;
     --dsw-alias-label-tertiary: #adb2b8;
     --dsw-alias-label-primary-inverted: #353638;
@@ -94,11 +100,18 @@ body {
 }
 
 .brand {
-  display: block;
-  flex: none;
-  width: 100%;
-  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ada-x-wordmark);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
   user-select: none;
+}
+
+.brand img {
+  object-fit: contain;
   -webkit-user-drag: none;
 }
 

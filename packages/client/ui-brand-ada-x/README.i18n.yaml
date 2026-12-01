@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-brand-ada-x/README.md
+/:
+  en: 8b6bbabd2cb8d442
+  zh: 5e12d827d5ddccad
+/adax-dsh-client-ui-brand-ada-x:
+  en: 35de2af92960b25f
+  zh: b0f40c74648a5a43
+/adax-dsh-client-ui-brand-ada-x/summary:
+  en: 684463c4e1fca9c5
+  zh: c908d5a3821bdb23
+/adax-dsh-client-ui-brand-ada-x/use-this-package:
+  en: bd3c5998084a5849
+  zh: c32fdc9a2845c8dc
+/adax-dsh-client-ui-brand-ada-x/model-experience:
+  en: d868db35b2ae84ae
+  zh: acb8166b7709d422
+/adax-dsh-client-ui-brand-ada-x/model-experience/kv-cache-effect:
+  en: 002c19430c87f78c
+  zh: fc22352325646285
+/adax-dsh-client-ui-brand-ada-x/known-limitations-and-deferred-work:
+  en: 5bc9139c8528f51e
+  zh: 3f7a22e0e099193b

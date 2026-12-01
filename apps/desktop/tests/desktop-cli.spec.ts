@@ -1,7 +1,9 @@
 /** The installed CLI uses the shared pnpm distribution with Electron's package-operation environment. */
 
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { runCli } from '@deepseek-ai/dsh/lib/bin.js'
 import { runDesktopCli, runtimeArchivePath } from '../../desktop-host/src/cli.ts'
 
@@ -37,4 +39,18 @@ it('locates the archive of an ASAR-contained runtime and leaves a prepared runti
   expect(runtimeArchivePath(join(resources, 'app.asar', 'dsh'))).toBe(join(resources, 'app.asar'))
   expect(runtimeArchivePath(join(resources, 'app.asar.unpacked', 'dsh'))).toBeUndefined()
   expect(runtimeArchivePath(join(resources, 'dsh'))).toBeUndefined()
+})
+
+it.each([
+  ['Ada X default', undefined, '~/.ada-x', '~/.ada-x'],
+  ['explicit override', 'custom-home', '~/.ada-x', 'custom-home'],
+  ['upstream default', undefined, undefined, undefined],
+])('uses the installed manifest home before CLI dispatch (%s)', async (_case, override, defaultHome, expected) => {
+  const archive = mkdtempSync(join(tmpdir(), 'desktop-cli-asar-'))
+  onTestFinished(() => { rmSync(archive, { recursive: true, force: true }) })
+  writeFileSync(join(archive, 'package.json'), JSON.stringify({ dshDesktopDefaultHome: defaultHome }))
+  vi.stubEnv('DSH_HOME', override)
+  vi.mocked(runCli).mockImplementationOnce(async () => { expect(process.env.DSH_HOME).toBe(expected) })
+  await runDesktopCli('runtime', archive)
+  expect(runCli).toHaveBeenCalledTimes(1)
 })

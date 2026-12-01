@@ -58,7 +58,7 @@ export async function launchRemoteConnectionFixture(secure: boolean, ticketLifet
       `    documentsDirectory: ${JSON.stringify(join(root, 'documents'))}`,
       '- id: ui-settings-general',
       '  config:',
-      "    welcomeNoticeVersion: '2026-09-28.1'",
+      "    welcomeNoticeVersion: '2026-12-01.1'",
       ...ticketLifetimeMs === undefined ? [] : [
         '- id: remote-connection',
         '  config:',

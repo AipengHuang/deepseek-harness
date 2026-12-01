@@ -103,7 +103,7 @@ describe('ui-settings-models apply', () => {
       const value = createSnapshotStore<boolean | undefined>(undefined)
       const read = (): boolean | undefined => value.getSnapshot()
       const ref = { get: read, getSnapshot: read, subscribe: (fn: () => void) => value.subscribe(fn) }
-      await ctx.plugin({ inject: [...inject], apply }, { credentialOnboarding: ref }).await()
+      await ctx.plugin({ inject: [...inject], apply }, { ...syncedConfig({ welcomeNotice: true }), credentialOnboarding: ref }).await()
       const source = automaticSource(slots)
       expect(source.getSnapshot()).toBe(true)
       const listener = vi.fn()
@@ -115,6 +115,18 @@ describe('ui-settings-models apply', () => {
     } finally {
       await ctx.fiber.dispose()
     }
+  })
+
+  it('allows a direct workspace while leaving model settings and manual setup available', async () => {
+    const { ctx, slots } = await bench()
+    onTestFinished(() => ctx.fiber.dispose())
+    declare(slots)
+    await ctx.plugin({ inject: [...inject], apply }, syncedConfig({
+      credentialOnboarding: false, welcomeNotice: false,
+    })).await()
+    expect(slots.entries('settings.onboarding').map(entry => entry.options.id)).toEqual(['deepseek-official'])
+    expect(automaticSource(slots).getSnapshot()).toBe(false)
+    expect(slots.entries('settings.section').map(entry => entry.options.id)).toContain('models')
   })
 
   it('leaves automatic onboarding and the welcome notice to the native shell', async () => {

@@ -1,5 +1,12 @@
 /** Non-default package roles retained outside the experimental group. */
 
+/** 此分支自有的品牌包随 DSH 使用相同版本发布。 */
+export const ADA_X_BRAND_PACKAGE = {
+  name: '@adax/dsh-client-ui-brand-ada-x',
+  directory: 'packages/client/ui-brand-ada-x',
+  repository: 'git+https://github.com/AipengHuang/deepseek-harness.git',
+} as const
+
 /** Product role that does not require a default runtime mount. */
 export type ProductPackageCategory = 'optional' | 'sdk' | 'build' | 'test' | 'web-distribution' | 'declarations'
 
@@ -56,6 +63,7 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/test-support/loader-smoke': { category: 'test', reason: 'Published plugin Loader smoke-test harness.' },
   'packages/test-support/remote-mock': { category: 'test', reason: 'Published typed Remote test proxies.' },
   'packages/test-support/session-snapshot': { category: 'test', reason: 'Published Session snapshot replay harness.' },
+  'packages/client/ui-brand-official': { category: 'optional', reason: 'Preserves the upstream DeepSeek branding for explicit composition in place of the Ada X workspace brand.' },
   'packages/client/web': { category: 'web-distribution', reason: 'Browser boot kernel bundled into the Web distribution.' },
   'packages/client/ui-dockkit': { category: 'web-distribution', reason: 'Dock layout package composed into the Web distribution.' },
   'packages/util/package-manifest': { category: 'declarations', reason: 'Shared package metadata declarations have no runtime mount.' },

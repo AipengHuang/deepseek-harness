@@ -76,11 +76,20 @@ describe('desktop welcome Web operations', () => {
     expect(host.send.mock.calls.every(([, init]) => !(init?.body as string | undefined)?.includes('credentials/set'))).toBe(true)
   })
 
-  it('reads language without querying account or model providers', async () => {
+  it('checks optional model keys without using the DeepSeek account service', async () => {
+    const host = transport()
+    const backend = connectDesktopWelcome(url, cookie, host.send)
+    expect(await backend.hasApiKey()).toBe(false)
+    host.keys.set('EXAMPLE_API_KEY', 'custom-key')
+    expect(await backend.hasApiKey()).toBe(true)
+    expect(host.send.mock.calls.every(([input]) => !input.startsWith(url + '/api/account/'))).toBe(true)
+  })
+
+  it('reads workspace preferences without querying account or model providers', async () => {
     const host = transport('zh')
     const backend = connectDesktopWelcome(url, cookie, host.send)
     host.send.mockClear()
-    expect(await backend.readLocalePreference()).toBe('zh')
+    expect(await backend.readPreferences()).toEqual({ localePreference: 'zh', themePreference: 'system' })
     expect(host.send).toHaveBeenCalledOnce()
     expect(host.send.mock.calls[0]![0]).toContain('/api/settings/describe')
   })

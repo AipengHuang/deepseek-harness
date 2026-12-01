@@ -96,7 +96,9 @@ ManifestDPIAware true
 !macro customUnInstall
   Call un.BeginCleanup
   Call un.CleanRegistration
-  Call un.CleanData
+  !if "${APP_ID}" != "com.adax.desktop"
+    Call un.CleanData
+  !endif
 !macroend
 
 !macro customPageAfterChangeDir

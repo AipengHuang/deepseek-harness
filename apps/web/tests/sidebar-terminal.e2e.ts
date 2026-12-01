@@ -130,13 +130,13 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     }
     const lightText = await colorOf('BRIGHT_WHITE')
     // Compare the rendered glyph with its real surface; the raw ANSI palette remains untouched.
-    expect(contrastRatio(lightText.foreground, 'rgb(255, 255, 255)')).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(lightText.foreground, 'rgb(250, 248, 243)')).toBeGreaterThanOrEqual(4.5)
     await command(page, "printf '\\033]4;1;#009900;255;#990099\\007\\033[31mANSI_CUSTOM\\033[38;5;255mEXTENDED_CUSTOM\\033[0m\\n'")
     const customLight = { ansi: await colorOf('ANSI_CUSTOM'), extended: await colorOf('EXTENDED_CUSTOM') }
     await selectTerminalTheme(page, 'Dark')
     await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe('rgb(249, 250, 251)')
     await selectTerminalTheme(page, 'Light')
-    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe('rgb(15, 17, 21)')
+    await expect.poll(() => screen.evaluate(element => getComputedStyle(element).color)).toBe('rgb(41, 37, 31)')
     expect({ ansi: await colorOf('ANSI_CUSTOM'), extended: await colorOf('EXTENDED_CUSTOM') }).toEqual(customLight)
     await command(page, "printf '\\033]104;1;255\\007'")
     await expect.poll(async () => (await colorOf('ANSI_CUSTOM')).foreground).not.toBe(customLight.ansi.foreground)
@@ -156,7 +156,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await command(page, "printf '\\033]110\\007\\033]111\\007\\033]112\\007'")
     await expect.poll(defaults).toEqual({ foreground: 'rgb(249, 250, 251)', background: 'rgb(21, 21, 23)' })
     await selectTerminalTheme(page, 'Light')
-    await expect.poll(defaults).toEqual({ foreground: 'rgb(15, 17, 21)', background: 'rgb(255, 255, 255)' })
+    await expect.poll(defaults).toEqual({ foreground: 'rgb(41, 37, 31)', background: 'rgb(250, 248, 243)' })
 
     const cursorColors = () => screen.locator('.xterm-cursor').evaluate((cursor) => {
       const style = getComputedStyle(cursor)

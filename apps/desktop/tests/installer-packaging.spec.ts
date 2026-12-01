@@ -45,16 +45,16 @@ describe('installer preparation preserves application dependencies', () => {
       const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
       const config = createElectronBuilderConfig(env, platform, 'x64')
       const metadataPackager = new Packager({ projectDir: tmpdir() })
-      const metadata: unknown = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+      const metadata = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { author: { name: string } }
       Object.defineProperties(metadataPackager, {
         config: { value: config },
-        metadata: { value: metadata },
+        metadata: { value: { ...metadata, ...config.extraMetadata } },
       })
       const appInfo = new AppInfo(metadataPackager, undefined)
-      expect(appInfo.companyName).toBe('Hangzhou DeepSeek Artificial Intelligence Co., Ltd.')
-      expect(appInfo.copyright).toBe(`Copyright © ${new Date().getFullYear()} DeepSeek Harness`)
+      expect(appInfo.companyName).toBe(platform === 'win32' ? 'Ada X' : metadata.author.name)
+      expect(appInfo.copyright).toBe(`Copyright © ${new Date().getFullYear()} ${platform === 'win32' ? 'Ada X' : 'DeepSeek Harness'}`)
       if (platform === 'win32') {
-        expect(expandMacro(config.nsis.uninstallDisplayName, null, appInfo, {}, false)).toBe('DeepSeek Harness')
+        expect(expandMacro(config.nsis.uninstallDisplayName, null, appInfo, {}, false)).toBe('Ada X')
         expect(config.nsis.installerLanguages).toEqual(readInstallerLocales().map(locale => locale.id))
       }
       const aboutIcon = config.extraResources.find(resource => resource.to === 'icon.png')
@@ -89,7 +89,7 @@ describe('installer preparation preserves application dependencies', () => {
     }
   })
 
-  it('names unsigned Windows artifacts so they cannot pass for release builds', async () => {
+  it('isolates unsigned Windows metadata and preserves user data on uninstall', async () => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({
       DSH_DESKTOP_APP_ID: 'com.example.installer',
@@ -99,7 +99,18 @@ describe('installer preparation preserves application dependencies', () => {
       DSH_DESKTOP_TARGET_ARCH: 'x64',
       DSH_DESKTOP_UNSIGNED: '1',
     }, 'win32', 'x64')
-    expect(config.artifactName).toBe('deepseek-harness-${version}-${os}-${arch}-unsigned.${ext}')
+    expect(config).toMatchObject({
+      appId: 'com.adax.desktop', productName: 'Ada X', publish: null,
+      protocols: [{ name: 'Ada X', schemes: ['ada-x'] }],
+      artifactName: 'ada-x-${version}-${os}-${arch}-unsigned.${ext}',
+      extraMetadata: { name: 'ada-x', author: { name: 'Ada X' }, dshDesktopDefaultHome: '~/.ada-x' },
+    })
+    expect(config.extraMetadata).not.toHaveProperty('dshMandatoryUpdatePolicy')
+    const installer = readFileSync(config.nsis.include, 'utf8')
+    expect(installer).toContain(`!if "\${APP_ID}" != "${config.appId}"\n    Call un.CleanData\n  !endif`)
+    expect(installer.match(/Call un\.CleanData/g)).toHaveLength(1)
+    const uninstall = readFileSync(new URL('../installer/uninstall.nsh', import.meta.url), 'utf8')
+    expect(uninstall).toContain(`!if "\${APP_ID}" == "${config.appId}"\n    \${If} $UnHome == ""\n      StrCpy $UnHome "${config.extraMetadata.dshDesktopDefaultHome}"`)
   })
 
   it('packages every preload entry point the shell loads', async () => {

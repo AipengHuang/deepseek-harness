@@ -73,7 +73,8 @@ async function mockPlatform() {
 }
 
 describe.skipIf(!existsSync(builtHost))('built Desktop welcome flow', () => {
-  it('persists explicit API keys and browser account login independently across Host restarts', async () => {
+  it('persists upstream API keys and browser account login independently across Host restarts', async () => {
+    vi.stubEnv('DSH_DEEPSEEK_ACCOUNT_ENABLED', '1')
     const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-welcome-'))
     let host: DesktopHostProcess | undefined
     const platform = await mockPlatform()

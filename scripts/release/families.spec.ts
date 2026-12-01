@@ -44,6 +44,25 @@ afterEach(() => {
 })
 
 describe('release families', () => {
+  it('packs the Ada X workspace brand at its own path and pins its version', () => {
+    const root = buildFixture({})
+    const name = '@adax/dsh-client-ui-brand-ada-x'
+    const directory = 'packages/client/ui-brand-ada-x'
+    const manifest = { name, version: '0.0.1' }
+    write(join(root, directory, 'package.json'), JSON.stringify(manifest))
+    const family = releaseFamily('dsh')
+    const brand = family.members(root).find(entry => entry.name === name)
+    expect(brand?.directory).toBe(directory)
+
+    const web = member('packages/bundle/web-app', '@deepseek-ai/dsh-web-app')
+    expect(() => family.validatePackedManifest(web, {
+      name: web.name, version: web.version, dependencies: { [name]: '^0.0.1' },
+    })).toThrow(`packed dependencies.${name} must equal`)
+
+    write(join(root, 'packages/other/brand/package.json'), JSON.stringify(manifest))
+    expect(() => family.members(root)).toThrow('packages/other/brand/package.json must name an @deepseek-ai package')
+  })
+
   it('publishes all current experimental packages', () => {
     const members = releaseFamily('dsh').members(resolve(import.meta.dirname, '../..'))
 

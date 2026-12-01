@@ -1,5 +1,5 @@
-DeepSeek Harness
-DeepSeek Harness
+Ada X
+
 Browser didn’t open automatically?
 Copy sign-in link
 Completing sign in… [disabled]

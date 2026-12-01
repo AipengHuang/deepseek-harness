@@ -18,6 +18,12 @@ describe('BootPage', () => {
     expect(el.textContent).toContain('Loading plugins…')
   })
 
+  it('uses the application title while plugins load', () => {
+    const root = document.implementation.createHTMLDocument('Ada X').body
+    new BootPage(root)
+    expect(root.textContent).toContain('Ada X')
+  })
+
   it('keeps loading while entries are active or loading', () => {
     const { el, page } = mount()
     page.setTotal(2)

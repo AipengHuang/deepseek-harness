@@ -12,7 +12,7 @@
       "colorScheme": "light",
       "focused": {
         "outline": "none",
-        "boxShadow": "rgb(65, 118, 230) 0px 0px 0px 0.5px inset",
+        "boxShadow": "rgb(104, 75, 52) 0px 0px 0px 0.5px inset",
         "borderColor": "rgb(236, 19, 19)"
       },
       "blurred": {
@@ -40,7 +40,7 @@
       "colorScheme": "light",
       "focused": {
         "outline": "none",
-        "boxShadow": "rgb(65, 118, 230) 0px 0px 0px 0.5px inset",
+        "boxShadow": "rgb(104, 75, 52) 0px 0px 0px 0.5px inset",
         "borderColor": "rgb(236, 19, 19)"
       },
       "blurred": {
