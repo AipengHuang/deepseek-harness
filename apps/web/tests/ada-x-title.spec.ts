@@ -8,13 +8,13 @@ import { expect, it, onTestFinished, vi } from 'vitest'
 
 it.each([undefined, 'Owlna & Shop'])('keeps initial HTML and client title in sync for %s', async (override) => {
   vi.stubEnv('DSH_CLIENT_TITLE', override)
-  onTestFinished(() => vi.unstubAllEnvs())
+  onTestFinished(() => { vi.unstubAllEnvs() })
   const expected = override ?? 'Ada X'
   const loaded = await loadConfigFromFile({ command: 'build', mode: 'production' },
     fileURLToPath(new URL('../vite.ada-x.config.ts', import.meta.url)))
   const titlePlugin = loaded?.config.plugins?.find((p): p is Plugin =>
     !!p && typeof p === 'object' && 'name' in p && p.name === 'dsh-client-document-title')
-  if (!titlePlugin || !loaded) throw new Error('Missing HTML title plugin')
+  if (!titlePlugin || !loaded?.config.define) throw new Error('Missing client title configuration')
 
   const root = await mkdtemp(join(await realpath(tmpdir()), 'ada-x-title-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
