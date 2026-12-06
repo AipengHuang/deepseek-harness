@@ -129,6 +129,7 @@ export function repositoryClientBuildEnvironment(
   delete inherited.DSH_CLIENT_VERSION
   const dirty = repositoryGitDirty(root)
   return {
+    DSH_CLIENT_TITLE: DEFAULT_CLIENT_TITLE,
     ...inherited,
     DSH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
     ...(dirty === true ? { DSH_CLIENT_GIT_DIRTY: 'true' } : {}),
